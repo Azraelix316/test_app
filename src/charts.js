@@ -243,8 +243,30 @@ async function main() {
     subtitle.textContent = `Type: ${raceData.race_type ?? "unknown"} • Duration: ${raceData.duration_seconds ?? 0}s • Winner: ${raceData.race_summary?.winner ?? "unknown"}`;
 
     drawD3Chart(raceData, svgWrapper, tooltip);
+// Example: Update both participants
+    updateWidgets(raceData, 0);
 }
 
+
+/**
+ * Updates widgets for a specific athlete in the raceData.
+ * @param {Object} raceData - The race object.
+ * @param {number} participantIndex - The index of the athlete in the participants array (0 or 1).
+ */async function updateWidgets(raceData, participantIndex = 0) {
+    const athlete = raceData.participants[participantIndex];
+    
+    // Update Name
+    document.querySelector(".athlete-name").textContent = athlete.name;
+
+    // Update FTMS metrics dynamically based on keys
+    const ftmsData = athlete.ftms;
+    for (const [key, value] of Object.entries(ftmsData)) {
+        const element = document.querySelector(`.${key}`);
+        if (element) {
+            element.textContent = value;
+        }
+    }
+}
 // Setup Event Listeners
 const left = document.getElementById("leftButton");
 const right = document.getElementById("rightButton");
